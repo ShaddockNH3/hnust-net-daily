@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 本地抓取缓存（cookies、临时 mp4）
+.cache/
+
+# macOS
+.DS_Store

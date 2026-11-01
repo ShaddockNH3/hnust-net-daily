@@ -1,0 +1,8 @@
+路由器RO的路由表如下表所示：
+
+
+<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>目的网络</td><td style='text-align: center; word-wrap: break-word;'>子网掩码</td><td style='text-align: center; word-wrap: break-word;'>下一跳</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>0.0.0.0</td><td style='text-align: center; word-wrap: break-word;'>0.0.0.0</td><td style='text-align: center; word-wrap: break-word;'>R5</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>172.16.0.0</td><td style='text-align: center; word-wrap: break-word;'>255.255.0.0</td><td style='text-align: center; word-wrap: break-word;'>R1</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>172.16.5.0</td><td style='text-align: center; word-wrap: break-word;'>255.255.255.0</td><td style='text-align: center; word-wrap: break-word;'>R2</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>172.16.5.128</td><td style='text-align: center; word-wrap: break-word;'>255.255.255.128</td><td style='text-align: center; word-wrap: break-word;'>R3</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>172.16.5.33</td><td style='text-align: center; word-wrap: break-word;'>255.255.255.255</td><td style='text-align: center; word-wrap: break-word;'>R4</td></tr></table>
+
+R0正确收到一个目的IP地址为172.16.5.200的IP数据报，则R0转发该数据报的下一跳是（）。
+
+A. R2 B. R3 C. R4 D. R5
