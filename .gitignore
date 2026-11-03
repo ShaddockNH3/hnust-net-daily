@@ -224,3 +224,6 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# 本地自动化记忆目录，不纳入版本库
+.workbuddy/
