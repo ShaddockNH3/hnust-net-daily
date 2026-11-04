@@ -1,5 +1,5 @@
 {
- "count": 53,
+ "count": 54,
  "items": [
   {
    "date": "2026-09-07",
@@ -937,6 +937,22 @@
    ],
    "answer": "D",
    "analysis": "选项A中的端口号20：用于主动模式的数据连接，被动模式下不使用。\n选项B中的端口号21：用于控制连接，不用于数据传送。\n选项C中的端口号443：用于HTTPS协议，与FTP无关。\n选项D中的49152～65535中随机选取的一个端口号：符合被动模式下服务器数据端口的特征。",
+   "images": []
+  },
+  {
+   "date": "2026-11-04",
+   "bv": "BV19fxm6tEaW",
+   "url": "https://www.bilibili.com/video/BV19fxm6tEaW",
+   "stem": "DHCP在分配网络配置参数（如IP地址、子网掩码等）的过程中，正确的DHCP报文交互顺序是（）。",
+   "items": [],
+   "options": [
+    "A. REQUEST $ \\rightarrow $ OFFER $ \\rightarrow $ DISCOVER $ \\rightarrow $ ACK",
+    "B. REQUEST $ \\rightarrow $ ACK $ \\rightarrow $ DISCOVER $ \\rightarrow $ OFFER",
+    "C. DISCOVER $ \\rightarrow $ REQUEST $ \\rightarrow $ ACK $ \\rightarrow $ OFFER",
+    "D. DISCOVER $ \\rightarrow $ OFFER $ \\rightarrow $ REQUEST $ \\rightarrow $ ACK"
+   ],
+   "answer": "D",
+   "analysis": "",
    "images": []
   }
  ]
