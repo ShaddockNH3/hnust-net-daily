@@ -1,5 +1,5 @@
 {
- "count": 57,
+ "count": 58,
  "items": [
   {
    "date": "2026-09-07",
@@ -999,6 +999,24 @@
    "images": [
     "images/BV1rU4v66ESC.png"
    ]
+  },
+  {
+   "date": "2026-11-08",
+   "bv": "BV1Ra4E67ELL",
+   "url": "https://www.bilibili.com/video/BV1Ra4E67ELL",
+   "stem": "下列TCP/IP协议族中的协议，在传输层仅使用UDP的是（）。",
+   "items": [
+    "I. RIP          II. DNS         III. POP3       IV. DHCP"
+   ],
+   "options": [
+    "A. 仅I、IV",
+    "B. 仅II、IV",
+    "C. 仅I、II、III",
+    "D. 仅I、II、IV"
+   ],
+   "answer": "A",
+   "analysis": "下列TCP/IP协议族中的协议，在传输层仅使用UDP的是（A）。\nI. RIP        II. DNS        III. POP3        IV. DHCP\nA. 仅I、IV       B. 仅II、IV       C. 仅I、II、III       D. 仅I、II、IV\n解析：● DNS主要使用UDP端口53进行查询（因为查询速度快，且数据量小）。\n在进行区域传送或当响应数据超过512B时，使用TCP端口53。",
+   "images": []
   }
  ]
 }
