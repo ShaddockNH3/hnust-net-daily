@@ -1,5 +1,5 @@
 {
- "count": 61,
+ "count": 62,
  "items": [
   {
    "date": "2026-09-07",
@@ -1064,6 +1064,22 @@
    ],
    "answer": "C",
    "analysis": "假设主机A主动发起与主机B的TCP连接。在TCP连接建立过程中，A发送的第一个TCP报文段的序号为2027，B接受A的TCP连接请求并进入状态s；A发送的第二个TCP报文段携带了408B的数据。TCP连接建立成功后，A发送给B的第一个TCP数据报文段的序号为n，则状态s和序号n分别是（C）。\nA. ESTABLISHED, 2436 B. ESTABLISHED, 2437 C. SYN-RCVD, 2436 D. SYN-RCVD, 2437\n解析：\nTCP规定：\nSYN标志位被置1的报文段不能携带数据，但要消耗掉一个序号。\n普通的TCP确认报文段（仅ACK标志位被置1）可以携带数据，也可以不携带数据。若不携带数据，则不消耗序号。",
+   "images": []
+  },
+  {
+   "date": "2026-11-12",
+   "bv": "BV1Ky4x6pEu8",
+   "url": "https://www.bilibili.com/video/BV1Ky4x6pEu8",
+   "stem": "主机A与主机B建立了TCP连接，通信后，A主动发送FIN=1的报文段并收到来自B的ACK=1的报文段，此时A进入的状态是（）。",
+   "items": [],
+   "options": [
+    "A. CLOSE-WAIT",
+    "B. FIN-WAIT-1",
+    "C. FIN-WAIT-2",
+    "D. TIME-WAIT"
+   ],
+   "answer": "C",
+   "analysis": "主机A与主机B建立了TCP连接，通信后，A主动发送FIN=1的报文段并收到来自B的ACK=1的报文段，此时A进入的状态是（C）。\nA. CLOSE-WAIT          B. FIN-WAIT-1          C. FIN-WAIT-2          D. TIME-WAIT\n解析：",
    "images": []
   }
  ]
