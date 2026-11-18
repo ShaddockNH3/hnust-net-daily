@@ -1,5 +1,5 @@
 {
- "count": 66,
+ "count": 67,
  "items": [
   {
    "date": "2026-09-07",
@@ -1149,6 +1149,22 @@
    ],
    "answer": "B",
    "analysis": "慢开始\\nssthresh=32RTT1: cwnd=1, 发送1个报文段, 累计发送1个报文段RTT2: cwnd=2, 发送2个报文段, 累计发送3个报文段RTT3: cwnd=4, 发送4个报文段, 累计发送7个报文段RTT4: cwnd=8, 发送8个报文段, 累计发送15个报文段RTT5: cwnd=16, 发送16个报文段, 累计发送31个报文段RTT6: cwnd=32, 发送32个报文段, 累计发送63个报文段拥塞避免RTT7: cwnd=33, 发送33个报文段, 累积发送96个报文段RTT8: cwnd=34, 发送34个报文段, 累积发送130个报文段RTT9: cwnd=35, 发送35个报文段, 累积发送165个报文段RTT10: cwnd=36, 发送36个报文段, 累积发送201个报文段",
+   "images": []
+  },
+  {
+   "date": "2026-11-18",
+   "bv": "BV1MB4x64EqQ",
+   "url": "https://www.bilibili.com/video/BV1MB4x64EqQ",
+   "stem": "下列计时器中，仅在TCP连接释放阶段启用的是（）。",
+   "items": [],
+   "options": [
+    "A. 重传计时器（Retransmission Timer）",
+    "B. 持续计时器（Persist Timer）",
+    "C. 保活计时器（Keep-Alive Timer）",
+    "D. 时间等待计时器（TIME-WAIT Timer）"
+   ],
+   "answer": "D",
+   "analysis": "下列计时器中，仅在TCP连接释放阶段启用的是（D）。\nA. 重传计时器（Retransmission Timer）\nB. 持续计时器（Persist Timer）\nC. 保活计时器（Keep-Alive Timer）\nD. 时间等待计时器（TIME-WAIT Timer）\n解析：\n名称主要功能启动条件超时处理超时值重传计时器检测数据报文段的丢失，确保可靠传输发送完数据报文段后重传触发超时的报文段动态计算，即每测得一个往返时间RTT样本就按计算公式计算一次持续计时器避免因零窗口报文段引起的双方互等的死锁局面收到对方的零窗口报文段发送零窗口探测报文段查询对方接收窗口大小一般为5到60秒（指数退避）保活计时器检测TCP连接的存活状态TCP连接长期空闲（默认2小时）发送探测报文段，确认对方是否在线默认2小时，可配置时间等待计时器确保被动关闭方能够收到最后一个确认报文段而进入CLOSED状态主动关闭方收到对方发送的FIN报文段，并发送出对应的确认报文段时，进入TIME-WAIT状态并启动进入CLOSED状态2MSL（MSL为30秒到2分钟）",
    "images": []
   }
  ]
