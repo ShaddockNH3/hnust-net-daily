@@ -1,5 +1,5 @@
 {
- "count": 69,
+ "count": 70,
  "items": [
   {
    "date": "2026-09-07",
@@ -1197,6 +1197,27 @@
    ],
    "answer": "A",
    "analysis": "IPv4数据报首部中的“总长度”字段为16位，取值范围0~65535（2¹⁶－1），因此IPv4数据报的最大长度为65535B。",
+   "images": []
+  },
+  {
+   "date": "2026-11-21",
+   "bv": "BV1PSytzUEFp",
+   "url": "https://www.bilibili.com/video/BV1PSytzUEFp",
+   "stem": "DHCP服务器可为客户机分配的网络配置参数有（）。",
+   "items": [
+    "I. 客户机的MAC地址、IP地址以及子网掩码",
+    "II. 默认网关的IP地址",
+    "III. DNS服务器的IP地址",
+    "IV. IP地址的租约期限"
+   ],
+   "options": [
+    "A. 仅I",
+    "B. 仅I、IV",
+    "C. 仅II、III",
+    "D. II、III、IV"
+   ],
+   "answer": "C",
+   "analysis": "DHCP服务器可为客户机分配的网络配置参数有（C）。\nI. 客户机的MAC地址、IP地址以及子网掩码\nII. 默认网关的IP地址\nIII. DNS服务器的IP地址\nIV. IP地址的租约期限\nA. 仅I B. 仅I、IV C. 仅II、III D. Ⅱ、Ⅲ、Ⅳ\n解析：\nMAC地址是网卡（网络适配器）上固化的硬件地址，也称物理地址，属于数据链路层范畴，不由DHCP分配。\nIP地址的租约期限是DHCP用于管理地址生命周期的管理信息，而不是用于确保客户机正常网络通信的网络配置参数。\n给客户机网络配置参数包括：\n☐ 客户机的IP地址和子网掩码\n☐ 默认网关的IP地址\n☐ DNS服务器的IP地址",
    "images": []
   }
  ]
