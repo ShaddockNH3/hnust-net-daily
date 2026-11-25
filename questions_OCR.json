@@ -1,5 +1,5 @@
 {
- "count": 72,
+ "count": 73,
  "items": [
   {
    "date": "2026-09-07",
@@ -1250,6 +1250,27 @@
    ],
    "answer": "D",
    "analysis": "下列有关IPv4和IPv6的叙述中，错误的是（D）。\nA. IPv4数据报首部固定部分长度为20字节，而IPv6数据报的基本首部长度为40字节\nB. IPv6支持任播\nC. IPv6首部取消了首部校验和字段\nD. 与IPv6配套使用的网际层协议有ICMPv6和IGMPv6\n解析：\n与IPv4协议配套使用的网际层协议有：ICMP、IGMP、ARP和RARP。\n在IPv6中，ICMPv6包括了IPv4中的ARP和IGMP的功能。\n- 在IPv6中，ICMPv6包括了IPv4中的ARP和IGMP的功能。\n☐ 邻站询问和邻站通告报文代替了原来的ARP协议。\n☐ 多播听众发现报文替代了原来的IGMP协议。\n☐ 另外，IPv6取消了RARP协议。\n因此，与IPv6配套使用的网际层协议只有ICMPv6一个协议，选项D的叙述错误。",
+   "images": []
+  },
+  {
+   "date": "2026-11-25",
+   "bv": "BV1Mky8zwEmk",
+   "url": "https://www.bilibili.com/video/BV1Mky8zwEmk",
+   "stem": "下列项目不包含在OpenFlow1.0的流表中的是（）。",
+   "items": [
+    "I. 源MAC地址",
+    "II. VLAN ID",
+    "III. UDP端口号",
+    "IV. 生存时间（TTL）"
+   ],
+   "options": [
+    "A. 仅IV",
+    "B. 仅I、IV",
+    "C. I、II、III",
+    "D. I、II、IV"
+   ],
+   "answer": "A",
+   "analysis": "下列项目不包含在OpenFlow1.0的流表中的是（A）。\nI. 源MAC地址\nII. VLAN ID\nIII. UDP端口号\nIV. 生存时间（TTL）\nA. 仅IV B. 仅I、IV C. I、II、III D. I、II、IV\n解析：\n在OpenFlow交换机中，既可以处理数据链路层的帧，也可以处理网际层的IP数据报，还可以处理运输层的TCP或UDP报文。\nOpenFlow1.0版本的流表首部字段值计数器动作首部字段值计数器动作.........首部字段值计数器动作\n首部字段值字段包含11个项目涉及三个层次的首部\n入端口源MAC地址目的MAC地址类型ID优先级源IP地址目的IP地址协议服务类型源端口目的端口以太网VLANIPTCP/UDP数据链路层网际层运输层",
    "images": []
   }
  ]
