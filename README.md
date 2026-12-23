@@ -17,6 +17,7 @@
 - [目录结构](#目录结构)
 - [快速开始](#快速开始)
 - [脚本与参数](#脚本与参数)
+- [用 AI Agent Harness 自动每日更新](#用-ai-agent-harness-自动每日更新)
 - [数据结构](#数据结构)
 - [两套数据对比](#两套数据对比)
 - [已知限制](#已知限制)
@@ -106,6 +107,14 @@ uv run python scripts/build_md.py --source data/questions_ocr.jsonl --tag OCR
 
 > 切勿提交 `.env` 与 `.cache/`（已在 `.gitignore` 中排除）。
 
+### 抓取 2028 季或其他合集
+
+本仓库当前固定抓取 2027 季合集（`SEASON_ID = 9033415`）。若后续要改抓 2028 季或其他 B 站合集，需自行同步修改以下三处配置：
+
+- `scripts/fetch_frames.py`：`MID`、`SEASON_ID` 与 `CSV_PATH` 文件名
+- `scripts/parse.py`：`CSV` 文件名（与上面保持一致）
+- `scripts/build_md.py`：`OUT_PURE`、`OUT_FULL` 文件名与 `HEADER` 中的年份 / 合集名
+
 ## 脚本与参数
 
 | 脚本 | 作用 | 常用参数 |
@@ -116,6 +125,22 @@ uv run python scripts/build_md.py --source data/questions_ocr.jsonl --tag OCR
 | `scripts/merge_answers.py` | 把 `answers.jsonl` 合并进 `questions.jsonl` | 无 |
 | `scripts/crop_image.py` | 按版面比例裁出题目区 PNG | `<BV号> [<BV号> ...]` |
 | `scripts/build_md.py` | 生成两版 Markdown 题库及导出 JSON | `--source <path>`、`--tag OCR`（JSON 后缀自动转小写） |
+
+## 用 AI Agent Harness 自动每日更新
+
+在支持定时任务、终端命令与看图能力的 AI Agent Harness（例如 Antigravity、WorkBuddy 等）中，可以配置每日定时任务（如 `21:30`）执行增量爬取、看图校对与题库重建。若本仓库 2027 季已停更，改抓 2028 季或其他合集时同样可直接复用。
+
+可参考以下提示词模板：
+
+```text
+请执行湖科大计网每日一题的增量抓取与整理：
+1. 运行 `uv run python scripts/fetch_frames.py` 刷新合集清单并下载新增单题集（自动跳过 ≥600s 的周汇总）。若无新增单题集，直接汇报并结束，不要提交仅播放数变动的 CSV；若已连续多日无新集，提示我人工核对是否停更或换合集。
+2. 对新增单题集运行 `uv run python scripts/extract.py` 和 `uv run python scripts/parse.py --compare`。
+3. 直接查看每道新题的 `frames/<BV>/t105.jpg` 与 `t240.jpg`，确认两张图为同一题（若撞上画面过渡或短视频越界导致抽帧失败，请重新定位稳定帧）。人工校对并写入 `data/questions.jsonl` 与 `data/answers.jsonl`；含图题执行 `uv run python scripts/crop_image.py <BV>`。
+4. 排版约定：解析内不要使用 Markdown 表格与 `$$` 块，公式统一用行内 `$...$`；无选项题将 `opts` 留空、`answer` 写结论，不编造选项。
+5. 运行 `uv run python scripts/merge_answers.py`、两次 `uv run python scripts/build_md.py`（默认人工版与 `--source data/questions_ocr.jsonl --tag OCR`）及 `uv run python scripts/parse.py --compare`。
+6. 仅汇报新增日期、BV 号、题量变化、新题 OCR 对比结果与异常情况；默认保留本地改动，待确认后再 commit/push（如需无人值守自动提交，可自行放开此条）。
+```
 
 ## 数据结构
 
