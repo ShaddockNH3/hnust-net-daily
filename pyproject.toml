@@ -1,7 +1,7 @@
 [project]
 name = "hnust-net-daily"
 version = "0.1.0"
-description = "湖科大教书匠「408 计算机网络每日一题」(2027) 题库：抓取、整理、导出可打印题库"
+description = "2027 考研 408 湖科大教书匠《计算机网络》每日一题（非官方整理）：抓取、整理与可打印题库导出工具"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [

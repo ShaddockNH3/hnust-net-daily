@@ -3,7 +3,9 @@
 
 用法:
   uv run python scripts/build_md.py
+  uv run python scripts/build_md.py --source data/questions_ocr.jsonl --tag OCR
 """
+import argparse
 import json
 import os
 import re
@@ -66,7 +68,9 @@ def render_question(i, r, with_answer):
             out.append(f"*图注：{r['img_note']}*\n")
     if r.get("stem2"):
         out.append(r["stem2"].strip() + "\n")
-    out.append(render_opts(r.get("opts") or []) + "\n")
+    opts_text = render_opts(r.get("opts") or [])
+    if opts_text:
+        out.append(opts_text + "\n")
     if with_answer:
         out.append("**解析**\n")
         # 解析里的单换行转成 Markdown 硬换行，否则渲染时会被合并成一段
@@ -98,10 +102,9 @@ DESC_FULL = ("本册收录**题目 + 答案 + 解析**，题目与解析同页�
 
 
 def main():
-    import argparse
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="生成可打印题库 Markdown 与 JSON")
     ap.add_argument("--source", default=SRC, help="questions.jsonl 或 questions_ocr.jsonl")
-    ap.add_argument("--tag", default="", help="输出文件名后缀，如 OCR")
+    ap.add_argument("--tag", default="", help="输出文件名后缀，如 OCR（JSON 后缀自动转小写）")
     a = ap.parse_args()
     if os.path.isabs(a.source):
         src = a.source
@@ -110,6 +113,7 @@ def main():
     else:
         src = os.path.join(ROOT, "data", a.source)
     tag = f"_{a.tag}" if a.tag else ""
+    json_tag = f"_{a.tag.lower()}" if a.tag else ""
     rows = [json.loads(l) for l in open(src, encoding="utf-8") if l.strip()]
     rows.sort(key=lambda r: (r["date"], r.get("bv", "")))
     seen, uniq = set(), []
@@ -127,16 +131,16 @@ def main():
         (OUT_PURE.replace(".md", f"{tag}.md"), "纯题目版", DESC_PURE, False),
         (OUT_FULL.replace(".md", f"{tag}.md"), "题目+答案版", DESC_FULL, True),
     ):
-        md = HEADER.format(title=title, desc=desc, **ctx)
+        md = HEADER.format(title=title, desc=desc, **ctx) + "\n"
         md += "\n".join(render_question(i, r, wa) for i, r in enumerate(rows, 1))
         with open(path, "w", encoding="utf-8") as f:
             f.write(md)
         print(f"生成 {os.path.basename(path)}　{len(md)} 字符　约 {len(md)//1100+1} 页 A4")
 
-    # 供 HTTP 接口消费的 JSON
+    # 供程序 / HTTP 接口消费的结构化 JSON（保留可选的 table / stem2 / img_note 字段）
     export = []
     for r in rows:
-        export.append({
+        item = {
             "date": r["date"],
             "bv": r["bv"],
             "url": f"https://www.bilibili.com/video/{r['bv']}",
@@ -146,8 +150,12 @@ def main():
             "answer": r.get("answer", ""),
             "analysis": r.get("analysis", ""),
             "images": [f"images/{r['bv']}.png"] if r.get("img") else [],
-        })
-    json_out = OUT_JSON.replace(".json", f"{tag}.json")
+        }
+        for opt_key in ("table", "stem2", "img_note"):
+            if r.get(opt_key):
+                item[opt_key] = r[opt_key]
+        export.append(item)
+    json_out = OUT_JSON.replace(".json", f"{json_tag}.json")
     with open(json_out, "w", encoding="utf-8") as f:
         json.dump({"count": len(export), "items": export}, f, ensure_ascii=False, indent=1)
     print(f"生成 {os.path.basename(json_out)}　{len(export)} 条　共 {n_img} 张图")

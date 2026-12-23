@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""把 ocr/<BV>/{t105,t240}/page.md 解析成结构化题目，写入 questions.jsonl。
+"""把 ocr/<BV>/{t105,t240}/page.md 解析成结构化题目，写入 data/questions_ocr.jsonl。
 
 用法：
-  uv run python scripts/parse.py                 # 解析全部，写入 questions_ocr.jsonl
-  uv run python scripts/parse.py --compare       # 与人工整理的 questions.jsonl 对比准确率
+  uv run python scripts/parse.py                 # 解析全部，写入 data/questions_ocr.jsonl
+  uv run python scripts/parse.py --compare       # 与人工整理的 data/questions.jsonl 对比准确率
 """
 import argparse
 import json
 import os
 import re
-import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OCR = os.path.join(ROOT, "ocr")
@@ -22,6 +21,11 @@ OPT_RE = re.compile(r"(?<![A-Za-z])([A-D])[.、．]\s*")
 ROMAN = r"(?:Ⅰ|Ⅱ|Ⅲ|Ⅳ|Ⅴ|Ⅵ|I{1,3}|IV|V)"
 ROMAN_RE = re.compile(rf"^({ROMAN})[.、．]\s*")
 ANS_RE = re.compile(r"(?:本题)?的?答案(?:是|为)?(?:选项)?\s*[：:]?\s*([A-D])")
+# 仅剥离常见 HTML 标签，避免误删 RIP 路由条目（如 <N1, 4, R1>）等尖括号正文
+HTML_TAG_RE = re.compile(
+    r"</?(?:table|thead|tbody|tfoot|tr|td|th|div|span|p|br|img|center|b|i|u|sup|sub|strong|em|font|a|h[1-6]|ul|ol|li|pre|code)\b[^>]*>",
+    re.IGNORECASE,
+)
 
 
 def clean(md):
@@ -41,9 +45,8 @@ def strip_tags(md):
     """去掉图片 div / img 标签，返回纯文本 + 图片列表（有序）。"""
     imgs = [src for src in re.findall(r'<img[^>]+src="(imgs/[^"]+)"', md)
             if "header" not in src]
-    # 只删标签、保留文字内容（PaddleOCR 会把整句文字包进 div，整段删会丢内容）
-    txt = re.sub(r"<img[^>]*>", "", md)
-    txt = re.sub(r"<[^>]+>", "", txt)
+    # 只删 HTML 标签、保留文字内容（PaddleOCR 会把整句文字包进 div，且正文可能含 <N1, 4, R1>）
+    txt = HTML_TAG_RE.sub("", md)
     return txt, imgs
 
 

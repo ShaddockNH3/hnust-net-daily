@@ -5,8 +5,15 @@
   uv run python scripts/fetch_frames.py --test        # 只跑3集验证
   uv run python scripts/fetch_frames.py               # 跑全部单题集
   uv run python scripts/fetch_frames.py --date 2026-10-31
+  uv run python scripts/fetch_frames.py --no-refresh  # 跳过合集清单刷新
 """
-import csv, json, os, re, subprocess, sys, time, urllib.request, http.cookiejar
+import argparse
+import csv
+import http.cookiejar
+import json
+import os
+import subprocess
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 MID = 360996402
@@ -160,20 +167,25 @@ def grab(row):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="从 B 站合集抓取单题集题目页与解析页截图")
+    ap.add_argument("--test", action="store_true", help="只抓取首、中、尾 3 集用于验证")
+    ap.add_argument("--date", help="只抓取指定日期（YYYY-MM-DD）")
+    ap.add_argument("--no-refresh", action="store_true", help="沿用本地 CSV，不刷新合集清单")
+    args = ap.parse_args()
+
     ensure_cookie()
     os.makedirs(FRAMES, exist_ok=True)
-    if "--no-refresh" not in sys.argv:
+    if not args.no_refresh:
         try:
             n = refresh_list()
             print(f"清单已刷新，合集共 {n} 集")
         except Exception as e:
             print(f"[warn] 清单刷新失败，沿用本地 CSV：{e}")
     rows = load_list()
-    if "--test" in sys.argv:
+    if args.test:
         rows = [rows[0], rows[len(rows) // 2], rows[-1]]
-    if "--date" in sys.argv:
-        d = sys.argv[sys.argv.index("--date") + 1]
-        rows = [r for r in rows if r["日期"] == d]
+    if args.date:
+        rows = [r for r in rows if r["日期"] == args.date]
     print(f"待处理 {len(rows)} 集")
     ok = err = 0
     with ThreadPoolExecutor(max_workers=4) as ex:

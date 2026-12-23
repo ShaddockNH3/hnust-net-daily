@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """把题目页截图裁成「题目区」PNG（去掉页眉标题栏和页脚声明栏），供 markdown 引用。
 
-用法: uv run python scripts/crop_image.py BV1xxxx [2026-11-01 ...]
-输出: images/<日期>.png
+用法: uv run python scripts/crop_image.py <BV号> [<BV号> ...]
+输出: images/<BV号>.png
 """
 import os
 import sys
@@ -35,6 +35,8 @@ def crop(bv, scale=1.5):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        raise SystemExit("用法: uv run python scripts/crop_image.py <BV号> [<BV号> ...]")
     for bv in sys.argv[1:]:
         p = crop(bv)
         print("saved", p, Image.open(p).size)

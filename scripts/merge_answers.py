@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""把 answers.jsonl 中的答案与解析合并进 questions.jsonl（按 bv 匹配，原地更新）。"""
+"""把 data/answers.jsonl 中的答案与解析合并进 data/questions.jsonl（按 bv 匹配，原地更新）。
+
+用法:
+  uv run python scripts/merge_answers.py
+"""
 import json
 import os
 

@@ -6,7 +6,7 @@
   ocr/<BV>/t240/page.md, ocr/<BV>/t240/imgs/*.jpg
 
 用法：
-  export PADDLE_OCR_TOKEN=xxx
+  export PADDLE_OCR_TOKEN=xxx                      # 或写入仓库根目录 .env
   uv run python scripts/extract.py                 # 处理所有还没 OCR 的帧
   uv run python scripts/extract.py --bv BV1LDxe64EXT
   uv run python scripts/extract.py --workers 4     # 默认 4 并发
@@ -14,7 +14,6 @@
 import argparse
 import json
 import os
-import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
